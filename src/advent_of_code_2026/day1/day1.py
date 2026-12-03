@@ -15,17 +15,13 @@ def solve_part1(input: List[str]) -> int:
 def solve_part2(input: List[str]) -> int:
     return solve(input, False)
 
+
 def solve(input: List[str], moreFirst: bool) -> int:
     ids = [int(n) for n in input]
     counter = Counter(ids)
     idToCount = list(counter.items())
     idToCount.sort(key=lambda x: x[1], reverse=moreFirst)
     return idToCount[0][0] * idToCount[1][0] * idToCount[2][0]
-
-
-def parse(lines: List[str]) -> Tuple[List[int], List[int]]:
-    (left, right) = map(list, zip(*(map(int, s.split()) for s in lines)))
-    return (left, right)
 
 
 def read_input(file_name: str) -> List[str]:
