@@ -1,0 +1,3 @@
+Seed: qwdbpkgr
+Password start: 1614
+Password length: 16
