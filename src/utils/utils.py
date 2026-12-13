@@ -1,47 +1,63 @@
-from typing import Callable, List, TypeVar
+import datetime
+from collections.abc import Callable
+from typing import TypeVar
 
 T = TypeVar("T")
 
+def benchmark(function):
+    name = function.__name__
+    counter = [0]
+    
+    def wrapper(*args, **kwargs):
+        counter[0] += 1
+        
+        start = datetime.datetime.now()
+        res = function(*args, **kwargs)
+        end = datetime.datetime.now()
+        
+        print(f"{name} ({counter[0]}): {end - start}")
+        return res
+    return wrapper
 
-def split_to_chunks(list: List[T], chunk_size: int) -> List[List[T]]:
+def split_to_chunks(list: list[T], chunk_size: int) -> list[list[T]]:
     return [list[i : i + chunk_size] for i in range(0, len(list), chunk_size)]
 
 
-def flatten(list: List[List[T]]) -> List[T]:
+def flatten(list: list[list[T]]) -> list[T]:
     return [item for sublist in list for item in sublist]
 
 
-def create_array(size: int, filler: T) -> List[T]:
+def create_array(size: int, filler: T) -> list[T]:
     return [filler for i in range(size)]
 
 
-def create_matrix(rows: int, cols: int, filler: T) -> List[List[T]]:
+def create_matrix(rows: int, cols: int, filler: T) -> list[list[T]]:
     return [[filler for j in range(cols)] for i in range(rows)]
 
 
 def create_3d_grid(
     x_size: int, y_size: int, z_size: int, filler: T
-) -> List[List[List[T]]]:
+) -> list[list[list[T]]]:
     return [
         [[filler for k in range(z_size)] for j in range(y_size)] for i in range(x_size)
     ]
 
 
-def deep_copy_matrix(matrix: List[List[T]]) -> List[List[T]]:
+def deep_copy_matrix(matrix: list[list[T]]) -> list[list[T]]:
     return [row.copy() for row in matrix]
 
 
-def split_list(list: List[T], separator: T) -> List[List[T]]:
-    sep_idxs: List[int] = (
+def split_list(list: list[T], separator: T) -> list[list[T]]:
+    sep_idxs: list[int] = (
         [-1] + [idx for idx, s in enumerate(list) if s == separator] + [len(list)]
     )
-    res: List[List[T]] = []
+    res: list[list[T]] = []
     for i in range(len(sep_idxs) - 1):
         res.append(list[sep_idxs[i] + 1 : sep_idxs[i + 1]])
     return res
 
 
-def bin_search(a: List[T], verify_func: Callable[[T], bool]) -> T:
+def bin_search(a: list[T], verify_func: Callable[[T], bool]) -> T:
     lo = 0
     hi = len(a) - 1
     while lo < hi:
@@ -53,7 +69,10 @@ def bin_search(a: List[T], verify_func: Callable[[T], bool]) -> T:
     return a[lo]
 
 # similar to bisect_left from bisect module
-def bisect_left_lambda(a: List[T], lo=0, hi=None, verifier=None) -> int:
+def bisect_left_lambda(a: list[T], lo=0, hi=None, verifier=None) -> int:
+    if not verifier:
+        raise ValueError("Undefined verifier")
+
     if lo < 0:
         raise ValueError("lo must be non-negative")
     if hi is None:

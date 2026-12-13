@@ -15,4 +15,8 @@
     "python.terminal.activateEnvironment": false,
     "python-envs.defaultEnvManager": "ms-python.python:venv",
     "python.analysis.typeCheckingMode": "standard",
+    "cSpell.words": [
+        "neighbour",
+        "neighbours"
+    ],
 }
